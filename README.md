@@ -30,7 +30,7 @@ All scripts here were used to verify, compile, and analyse the manuscript. They 
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Requirements
 
@@ -128,65 +128,13 @@ python analyze_refs.py
 3. Edit `THEME_LABELS` to match your taxonomy.
 4. Run the script.
 
----
+ 
 
-### 3. `compile_manuscript.py` — Automated Compilation
+ 
 
-Compiles the LaTeX manuscript through the required four passes (pdflatex → bibtex → pdflatex → pdflatex) to resolve all cross-references and citations.
+ 
 
-```bash
-# Default (compiles Paper_V3_revised.tex):
-python compile_manuscript.py
-
-# Custom file:
-python compile_manuscript.py --file MyPaper.tex
-```
-
-**Why four passes?**
-- Pass 1: Initial `.aux` file generation.
-- Pass 2: BibTeX resolves citations and builds the `.bbl` file.
-- Pass 3: Cross-references resolved using the `.bbl` file.
-- Pass 4: Final forward references (e.g., page numbers in table of contents) resolved.
-
----
-
-### 4. `verify_corpus_consistency.py` — Automated Consistency Check
-
-Runs seven automated checks to ensure the manuscript is internally consistent before submission. Run this after every major editing session.
-
-```bash
-python verify_corpus_consistency.py
-```
-
-**Checks performed:**
-
-| # | Check | What it verifies |
-|---|---|---|
-| 1 | Citation count | Unique `\cite` keys = 145 |
-| 2 | PRISMA n= | PRISMA figure text shows `n=145` |
-| 3 | Table 3 final row | Filtering table retained count = 145 |
-| 4 | Table 10 total | Thematic table bold total = **145** |
-| 5 | Year range | No stale `2015--2025` strings remain |
-| 6 | Undefined refs | `.log` file has no "undefined" warnings |
-| 7 | Required labels | All critical `\label{...}` keys are present |
-
-**Expected output (clean manuscript):**
-```
-Verifying manuscript consistency: Paper_V3_revised.tex
-=======================================================
-  [Citation count]           PASS
-  [PRISMA n=145]             PASS
-  [Table 3 final row]        PASS
-  [Table 10 total]           PASS
-  [Year range up to 2026]    PASS
-  [Undefined references]     PASS
-  [Required labels present]  PASS
-=======================================================
-  Result: 7/7 checks passed — ALL CLEAR ✓
-```
-
----
-
+ 
 ## 🔗 PRISMA Flowchart (Figure 2)
 
 The PRISMA flowchart in the paper maps directly to the pipeline above:
